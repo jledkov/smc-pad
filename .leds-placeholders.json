@@ -1,0 +1,32 @@
+{
+  "files": [
+    {
+      "file": "icon-192.png",
+      "sha1": "577acd6063b1f4bd1faaf5a3030af84386dc3cae"
+    },
+    {
+      "file": "icon-512.png",
+      "sha1": "b61703feb91b7b50033868d36b868feb71644d70"
+    },
+    {
+      "file": "icon-maskable-512.png",
+      "sha1": "d96c6105b5029e293e8bded06286fd06e293dc9c"
+    },
+    {
+      "file": "apple-touch-icon.png",
+      "sha1": "f4db8727deb6bf52bf6381986124d45a6d248845"
+    },
+    {
+      "file": "favicon-32x32.png",
+      "sha1": "49bbed2e1e01747b9c547885e22ed99221149009"
+    },
+    {
+      "file": "favicon.ico",
+      "sha1": "34099414f1581a484b6a9fcddebe34365442eeac"
+    },
+    {
+      "file": "og-cover.png",
+      "sha1": "8e540f4252a211d0c258412e8a8fcf47265fa91f"
+    }
+  ]
+}
