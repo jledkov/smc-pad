@@ -1,0 +1,7 @@
+---
+description: LEDS PWA rules for SMC-PAD
+alwaysApply: true
+---
+
+Follow AGENTS.md. Do not edit leds.css by hand. Do not invent the app icon or OG image.
+Bump CACHE in sw.js whenever a cached file changes. Keep storage keys under the smc-pad. prefix.

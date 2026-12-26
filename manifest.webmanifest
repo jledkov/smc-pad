@@ -1,0 +1,19 @@
+{
+  "id": "/smc-pad/",
+  "name": "SMC-PAD",
+  "short_name": "SMC-PAD",
+  "description": "Play a 32-pad drum kit in Chrome with the M-VAVE SMC-Pad. Drop samples, twist Master FX knobs, and keep kits in the browser with no install.",
+  "lang": "en",
+  "categories": ["music", "entertainment"],
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#F4F3EE",
+  "theme_color": "#F4F3EE",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
