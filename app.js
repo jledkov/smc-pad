@@ -35,7 +35,7 @@ const state = {
   midiOk: false,
   midiPorts: [],
   midiPort: "all",
-  monitor: "MIDI idle",
+  monitor: "Idle",
   playedOnce: false,
   deferredInstall: null
 };
@@ -266,8 +266,10 @@ function renderKnobs() {
       '<circle class="knob__cap" cx="32" cy="32" r="18"></circle>' +
       '<line class="knob__ptr" x1="32" y1="32" x2="32" y2="16" transform="rotate(' + knobAngle(v) + ' 32 32)"></line>' +
       "</svg></button>" +
-      '<div class="knob__meta"><span class="ds-t-label">K' + meta.id + "</span> " + meta.short + "</div>" +
-      (i === 7 ? '<div class="meter" id="meter" aria-hidden="true"><span></span></div>' : "");
+      '<div class="knob__meta"><span class="ds-t-label">K' + meta.id + "</span> " + meta.short + "</div>";
+    if (i === 7) {
+      wrap.insertAdjacentHTML("beforeend", '<div class="meter" id="meter" aria-hidden="true"><span></span></div>');
+    }
     const dial = wrap.querySelector(".knob__dial");
     bindKnob(dial, i);
     wrap.addEventListener("pointerdown", () => {
@@ -341,8 +343,8 @@ function renderUtility() {
   });
   $("kit-name").textContent = kit ? kit.name : "";
   $("midi-status").textContent = state.midiOk
-    ? (state.midiPorts.length ? "MIDI · " + (portLabel()) : "MIDI · no ports")
-    : (navigator.requestMIDIAccess ? "MIDI · click to enable" : "MIDI · Chrome needed");
+    ? (state.midiPorts.length ? portLabel() : "No ports")
+    : (navigator.requestMIDIAccess ? "Enable MIDI" : "Need Chrome");
   $("midi-monitor").textContent = state.monitor;
   const portSel = $("midi-port");
   const prev = state.midiPort;
@@ -716,9 +718,6 @@ function bindSettings() {
 function showPanel(name) {
   $("play").hidden = name !== "play";
   $("settings").hidden = name !== "settings";
-  document.querySelectorAll("#pivot [role=tab]").forEach((t) => {
-    t.setAttribute("aria-selected", t.dataset.panel === name ? "true" : "false");
-  });
 }
 
 /* ---------- Install ---------- */
@@ -801,9 +800,8 @@ async function boot() {
   bindSettings();
   bindInspector();
 
-  document.querySelectorAll("#pivot [role=tab]").forEach((t) => {
-    t.addEventListener("click", () => showPanel(t.dataset.panel));
-  });
+  $("settings-open").addEventListener("click", () => showPanel("settings"));
+  $("settings-close").addEventListener("click", () => showPanel("play"));
 
   $("bank-a").addEventListener("click", () => { state.bank = 0; renderPads(); renderUtility(); });
   $("bank-b").addEventListener("click", () => { state.bank = 1; renderPads(); renderUtility(); });
@@ -817,7 +815,7 @@ async function boot() {
   $("reset-map").addEventListener("click", () => {
     state.midiMap = factoryMap();
     persistMidi();
-    state.monitor = "MIDI map reset to SMC-Pad defaults";
+    state.monitor = "Map reset";
     renderUtility();
   });
   $("follow").addEventListener("click", () => {

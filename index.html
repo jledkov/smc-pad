@@ -77,63 +77,46 @@
 <noscript><p class="noscript">SMC-PAD needs JavaScript. Play a 32-pad drum kit in Chrome with the M-VAVE SMC-Pad. Drop samples, twist Master FX knobs, and keep kits in the browser with no install.</p></noscript>
 
 <div class="shell">
-  <header class="top">
-    <div class="top__brand">
-      <h1 class="ds-t-heading-s">SMC-PAD</h1>
-      <p class="intro ds-t-caption">A zero-install Chrome drum sampler for the M-VAVE SMC-Pad. Plug in over USB-C or Bluetooth MIDI, play the sixteen pads, switch Bank A and Bank B for thirty-two sounds, drop WAV or MP3 files onto any pad, and shape the kit with the eight Master FX knobs. Mouse, touch, and the computer keyboard work when the hardware is not connected. Kits and samples stay in this browser.</p>
-    </div>
-    <nav class="ds-pivot top__pivot" role="tablist" id="pivot">
-      <button role="tab" data-panel="play" aria-selected="true">Play</button>
-      <button role="tab" data-panel="settings" aria-selected="false">Settings</button>
-    </nav>
-  </header>
+  <h1 class="ds-sr-only">SMC-PAD</h1>
+  <p class="ds-sr-only">A zero-install Chrome drum sampler for the M-VAVE SMC-Pad. Plug in over USB-C or Bluetooth MIDI, play the sixteen pads, switch Bank A and Bank B for thirty-two sounds, drop WAV or MP3 files onto any pad, and shape the kit with the eight Master FX knobs. Mouse, touch, and the computer keyboard work when the hardware is not connected. Kits and samples stay in this browser.</p>
 
   <main>
     <section id="play">
       <p id="status-line" class="ds-t-caption ds-muted" role="status"></p>
-      <p id="chrome-note" class="ds-t-caption ds-muted" hidden>Web MIDI needs Chrome, Edge, Arc, or Brave. Pads still play with mouse, touch, and keyboard.</p>
+      <p id="chrome-note" class="ds-t-caption ds-muted" hidden>Web MIDI needs Chrome. Pads still play with mouse, touch, and keys.</p>
       <p id="learn-hint" class="ds-t-caption" hidden>MIDI Learn is on.</p>
       <p id="install-hint" class="ds-t-caption" hidden></p>
-      <button type="button" class="ds-textbutton" id="install-btn" hidden>Install SMC-PAD</button>
+      <button type="button" class="ds-textbutton" id="install-btn" hidden>Install</button>
 
       <div class="faceplate" id="faceplate">
         <div class="knobs" id="knobs" aria-label="Master FX knobs"></div>
         <div class="pads" id="pads" aria-label="Drum pads"></div>
         <aside class="utility" aria-label="Utility controls">
-          <div class="util-block">
-            <div class="ds-t-label">Bank</div>
-            <div class="ds-toggle" role="group" aria-label="Bank">
-              <button type="button" id="bank-a" aria-pressed="true">A 1–16</button>
-              <button type="button" id="bank-b" aria-pressed="false">B 17–32</button>
-            </div>
+          <div class="util-row" role="group" aria-label="Bank">
+            <button type="button" id="bank-a" aria-pressed="true">A</button>
+            <button type="button" id="bank-b" aria-pressed="false">B</button>
           </div>
-          <div class="util-block">
-            <button type="button" class="util-btn" id="learn" aria-pressed="false">MIDI Learn</button>
-            <button type="button" class="ds-textbutton" id="reset-map">Reset MIDI Map</button>
-            <button type="button" class="ds-check" id="follow" role="checkbox" aria-checked="true">
-              <span class="ds-check__box" aria-hidden="true"></span>
-              Auto-follow bank
-            </button>
+          <div class="util-row">
+            <button type="button" class="util-btn" id="learn" aria-pressed="false">Learn</button>
+            <button type="button" class="util-btn" id="reset-map">Map</button>
           </div>
-          <div class="util-block">
-            <label class="ds-t-label" for="kit-select">Kit</label>
-            <select id="kit-select" class="kit-select"></select>
-            <div class="kit-actions">
-              <button type="button" class="ds-textbutton" id="kit-new">New</button>
-              <button type="button" class="ds-textbutton" id="kit-rename">Rename</button>
-              <button type="button" class="ds-textbutton" id="kit-delete">Delete</button>
-              <button type="button" class="ds-textbutton" id="kit-reset">Reset Kit</button>
-            </div>
-            <div id="kit-name" class="ds-sr-only"></div>
+          <button type="button" class="ds-check" id="follow" role="checkbox" aria-checked="true">
+            <span class="ds-check__box" aria-hidden="true"></span>
+            Follow
+          </button>
+          <select id="kit-select" class="kit-select" aria-label="Kit"></select>
+          <div class="util-row kit-actions">
+            <button type="button" class="util-btn" id="kit-new">New</button>
+            <button type="button" class="util-btn" id="kit-rename">Rename</button>
+            <button type="button" class="util-btn" id="kit-delete">Delete</button>
+            <button type="button" class="util-btn" id="kit-reset">Reset</button>
           </div>
-          <div class="util-block">
-            <button type="button" class="midi-pill" id="midi-status">MIDI</button>
-            <div class="midi-monitor ds-t-caption ds-tnum" id="midi-monitor">MIDI idle</div>
-            <label class="ds-t-label" for="midi-port">Port</label>
-            <select id="midi-port" class="kit-select">
-              <option value="all">All Inputs</option>
-            </select>
-          </div>
+          <div id="kit-name" class="ds-sr-only"></div>
+          <button type="button" class="midi-pill" id="midi-status">MIDI</button>
+          <div class="midi-monitor ds-t-caption ds-tnum" id="midi-monitor">Idle</div>
+          <select id="midi-port" class="kit-select" aria-label="MIDI port">
+            <option value="all">All Inputs</option>
+          </select>
         </aside>
       </div>
 
@@ -171,9 +154,15 @@
         </div>
         <input id="file-one" type="file" accept="audio/*,.wav,.mp3,.ogg,.flac,.m4a" hidden>
       </section>
+      <footer class="dock">
+        <button type="button" class="ds-textbutton" id="settings-open">Settings</button>
+      </footer>
     </section>
 
     <section id="settings" hidden>
+      <div class="dock dock--top">
+        <button type="button" class="ds-textbutton" id="settings-close">Back</button>
+      </div>
       <h2 class="ds-t-heading-s">Settings</h2>
       <div class="ds-row">
         <span class="ds-row__label">Theme</span>

@@ -30,6 +30,6 @@ Kits, uploaded samples, pad settings, Master FX values, and the MIDI map are sto
 
 ## Design
 
-The interface uses Ivan Ledkov’s LEDS design system, extended with a hardware faceplate: square pads, rotary knobs, and a peak meter. `leds.css` is a copy of the design system and should not be edited by hand.
+The interface uses Ivan Ledkov’s LEDS design system, extended with a hardware faceplate: white square pads with a 1 px shadow, rotary knobs, and a peak meter. Settings sit at the bottom of the play screen. `leds.css` is a copy of the design system and should not be edited by hand.
 
 The app icon and Open Graph image in this repository are solid-colour placeholders until the owner supplies the real artwork.

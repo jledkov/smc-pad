@@ -1,5 +1,5 @@
 /* App-shell cache, offline-first. Bump the number in CACHE whenever you change any file below. */
-const CACHE = 'smc-pad-v5';
+const CACHE = 'smc-pad-v6';
 const ASSETS = [
   './',
   './index.html',
